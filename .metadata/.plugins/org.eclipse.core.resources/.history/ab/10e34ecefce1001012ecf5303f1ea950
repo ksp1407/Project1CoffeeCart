@@ -1,0 +1,49 @@
+import org.openqa.selenium.WebDriver;
+
+
+
+
+public class Main {
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://coffee-cart.app/");
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		// clear picture on what to automate.
+		// use one particular type of selector(preferable xpaths)
+		driver.findElement(By.xpath("//div[@aria-label='Espresso']")).click();
+		System.out.println(driver.findElement(By.xpath("//a[@href='/cart']")).getText());
+		driver.findElement(By.xpath("//a[@href='/cart']")).click();
+		System.out.println(driver.findElement(By.xpath("//button[@aria-label='Proceed to checkout']")).getText());
+		driver.findElement(By.xpath("//button[@aria-label='Remove all Espresso']")).click();
+		System.out.println(driver.findElement(By.xpath("//div /p")).getText());
+		driver.findElement(By.xpath("//a[@href='/']")).click();
+		List<WebElement> items = driver.findElements(By.xpath("//div[2] /ul /li"));
+		for(int i=0;i<3;i++) {
+			WebElement item = items.get(i);
+			item.click();
+			if(i==2) {
+				break;
+			}
+		}
+		// driver.findElement(By.xpath("//div [@class='buttons'] /button[1]")).click(); // will work. but not adviced to use selectors idenitified by []
+		driver.findElement(By.xpath("//button [@class='yes']")).click();
+		driver.findElement(By.xpath("//button[@data-test='checkout']")).click();
+		driver.findElement(By.xpath("//button[@class='close']")).click();
+		driver.findElement(By.xpath("//a[@href='/cart']")).click();
+		while(true) {
+			List<WebElement> removals = driver.findElements(By.xpath("//button[normalize-space()='-']"));
+			if(removals.isEmpty()) {
+				break;
+			}
+			int size = removals.size();
+			WebElement remove = removals.get(size-1);
+			remove.click();
+			//Thread.sleep(4000);
+		}
+		driver.findElement(By.xpath("//a[@href='/']")).click();
+		
+		
+
+	}
+}
